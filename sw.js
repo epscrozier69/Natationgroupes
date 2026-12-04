@@ -1,4 +1,4 @@
-const CACHE_VERSION = "natation-v1";
+const CACHE_VERSION = "natation-v2";
 
 const SHELL_FILES = [
   "./NatationGroupes.html",

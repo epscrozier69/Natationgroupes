@@ -1,6 +1,6 @@
 {
-  "name": "EPS : Groupe de Natation",
-  "short_name": "Natation EPS",
+  "name": "NAT GR EPS",
+  "short_name": "NAT GR EPS",
   "lang": "fr",
   "start_url": "./NatationGroupes.html",
   "scope": "./",
