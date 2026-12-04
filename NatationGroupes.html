@@ -2,9 +2,12 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>EPS : Groupe de Natation pour l'année 2026-2027</title>
-<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#1e3a8a">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<script src="./lib/xlsx.full.min.js"></script>
 <style>
   :root{
     --col-numero:#64748b;
@@ -1657,6 +1660,12 @@
   }
 
   document.addEventListener("DOMContentLoaded", init);
+
+  if("serviceWorker" in navigator){
+    window.addEventListener("load", ()=>{
+      navigator.serviceWorker.register("./sw.js").catch(e=>console.warn("Service worker non enregistré :", e.message));
+    });
+  }
 
   const CRENEAUX = [
     { title:"LUNDI — 6ème1 + 6ème2",   classes:["6ème1","6ème2"], profFort:"Mme JOUD", profMoyen:"Mme MEKRALDI",     profNon:"Mme CROZIER" },
