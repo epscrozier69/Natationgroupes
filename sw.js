@@ -1,4 +1,4 @@
-const CACHE_VERSION = "natation-v2";
+const CACHE_VERSION = "natation-v3";
 
 const SHELL_FILES = [
   "./NatationGroupes.html",
@@ -10,8 +10,18 @@ const SHELL_FILES = [
 ];
 
 self.addEventListener("install", (event) => {
+  // Mise en cache fichier par fichier : un échec ponctuel (CDN GitHub Pages
+  // temporairement indisponible) sur un fichier ne doit pas empêcher la mise
+  // en cache des autres (contrairement à cache.addAll, qui est tout-ou-rien
+  // et aurait laissé l'application sans aucun cache hors ligne).
   event.waitUntil(
-    caches.open(CACHE_VERSION).then((cache) => cache.addAll(SHELL_FILES))
+    caches.open(CACHE_VERSION).then((cache) =>
+      Promise.all(SHELL_FILES.map((url) =>
+        fetch(url, { cache: "reload" }).then((res) => {
+          if (res && res.ok) return cache.put(url, res);
+        }).catch(() => {})
+      ))
+    )
   );
   self.skipWaiting();
 });
